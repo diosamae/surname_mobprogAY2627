@@ -1,6 +1,36 @@
 
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import 'package:orale_labact0b/widgets/newsfeed_card.dart';
+
+const List<Map<String, dynamic>> profilePosts = [
+  {
+    'name': 'Diosamae Orale',
+    'date': 'Nov 24, 2026',
+    'content': 'Golden hour hits different today.',
+    'likes': 120,
+    'comments': 14,
+    'shares': 5,
+    'imagePath': 'assets/images/golden_hour.jpg',
+  },
+  {
+    'name': 'Diosamae Orale',
+    'date': 'Nov 23, 2026',
+    'content': 'Finally finished my Flutter lab!',
+    'likes': 85,
+    'comments': 22,
+    'shares': 3,
+    'imagePath': null,
+  },
+  {
+    'name': 'Diosamae Orale',
+    'date': 'Nov 23, 2026',
+    'content': 'Coffee and code, the best combo.',
+    'likes': 64,
+    'comments': 8,
+    'shares': 2,
+    'imagePath': 'assets/images/coffee_code.jpg',
+  },
+];
 
 class NewsfeedScreen extends StatelessWidget {
   const NewsfeedScreen({super.key});
@@ -102,17 +132,17 @@ class NewsfeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView.builder(
       itemCount: _posts.length,
-      itemBuilder: (context, i) {
-        final p = _posts[i];
+      itemBuilder: (context, index) {
+        final post = _posts[index];
 
         return NewsfeedCard(
-          name: p['name'],
-          date: p['date'],
-          content: p['content'],
-          likes: p['likes'],
-          comments: p['comments'],
-          shares: p['shares'],
-          imagePath: p['imagePath'],
+          name: post['name'],
+          date: post['date'],
+          content: post['content'],
+          likes: post['likes'],
+          comments: post['comments'],
+          shares: post['shares'],
+          imagePath: post['imagePath'],
         );
       },
     );
