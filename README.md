@@ -28,3 +28,5 @@ To solve these problems, I checked the imports, constructor parameters, and widg
 Through this activity, I learned how to create and reuse custom Flutter widgets and integrate them into different screens. I also improved my understanding of widget composition, code organization, and layouts using TabBar, TabBarView, and GridView.
 
 Overall, this activity helped me understand how reusable widgets make Flutter applications more organized, consistent, and easier to maintain.
+
+## New Feature
