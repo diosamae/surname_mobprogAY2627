@@ -1,33 +1,32 @@
-# Duskly – Mobile Programming Lab Activity
+# Laboratory Activity 3
 
-## Laboratory Discussion
+## Project Overview
 
-### How I managed the posts and notifications efficiently
-I created reusable widgets (`NewsfeedCard` and `NotificationTile`) and fed them
-data through constructor parameters. Instead of writing 10 post widgets by hand,
-I stored the data in a list and used `ListView.builder` to build each card from
-it. For the 20 notifications, I used `List.generate` with lists of names and
-actions that cycle, so I didn't have to write each notification manually. This
-keeps the code short, avoids repetition, and makes it easy to add or edit posts.
+For this laboratory activity, I enhanced my previous Flutter application by adding a Profile screen and integrating reusable widgets to improve the application's structure and user interface.
 
-### How I accomplished the enhancements
-- **Enhancement 1 (dynamic post):** `NewsfeedCard` accepts likes, comments,
-  shares, a date, and a `hasPlaceholder` flag that shows or hides the image box.
-- **Enhancement 2 (dynamic AppBar title):** The title is read from a `_titles`
-  list using the selected tab index.
-- **Enhancement 3 (more nav items):** I expanded the BottomNavigationBar to 5 items.
-- **Enhancement 4 (app name):** I set `appName` in `constants.dart` and updated
-  the Android and web labels.
-- **Enhancement 5 (color palette):** I replaced the colors in `constants.dart`
-  with my chosen palette and applied them through the theme.
+The Profile screen includes a profile picture, cover photo, name, followers and following information, Follow and Message buttons, and three tabs: Posts, About, and Photos. I also implemented reusable widgets such as CustomImage, CustomInfo, and NewsfeedCard to make the application more organized and maintainable.
 
-### Challenges and how I addressed them
-1. **Gradle/AGP version error:** The build failed because the Android Gradle
-   Plugin was 9.1.0 and Flutter needed at least 9.1.1. I updated the version in
-   `android/settings.gradle.kts`.
-2. **Emulator lag:** The Android emulator froze my laptop ("System UI isn't
-   responding"). I ran the app on Chrome with `flutter run -d chrome` instead.
-3. **Naming conflict:** Flutter already has a `Notification` class, so I named
-   my widget `NotificationTile`.
-4. *(Add your own: for example, keeping the tab order consistent with the
-   titles list, or Scaffold nesting.)*
+## How I Integrated the Widgets into Another Screen
+
+I integrated reusable widgets into the Profile screen by importing their respective Dart files and calling them inside the screen's widget tree.
+
+- **CustomImage** – Used to display images from local assets or network URLs. It also provides a fallback display when an image cannot be loaded.
+- **CustomInfo** – Used in the About tab to display profile information such as work, education, hobbies, and other personal details.
+- **NewsfeedCard** – Reused from the Newsfeed screen to display posts in the Posts tab of the Profile screen.
+- **GridView** – Used in the Photos tab to arrange images in a two-column grid layout.
+
+By reusing these widgets, I avoided writing the same code repeatedly and made the application easier to organize and update.
+
+## Challenges Encountered and How I Solved Them
+
+One of the challenges I encountered was integrating reusable widgets into the Profile screen while making sure that their properties and layouts worked correctly. I also experienced issues with image loading and organizing the code into separate Dart files.
+
+To solve these problems, I checked the imports, constructor parameters, and widget structures to make sure that each component was properly connected. I also used error handling for images so that a placeholder would appear if an image could not be loaded. I tested the application after making the changes to ensure that the Profile screen and its tabs worked properly.
+
+## Conclusion
+
+Through this activity, I learned how to create and reuse custom Flutter widgets and integrate them into different screens. I also improved my understanding of widget composition, code organization, and layouts using TabBar, TabBarView, and GridView.
+
+Overall, this activity helped me understand how reusable widgets make Flutter applications more organized, consistent, and easier to maintain.
+
+## New Feature

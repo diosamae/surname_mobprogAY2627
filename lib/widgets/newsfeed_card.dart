@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:orale_labact0b/constant.dart';
 import 'custom_text.dart';
+import 'custom_image.dart';
 
 class NewsfeedCard extends StatelessWidget {
   final String name;
@@ -11,6 +12,7 @@ class NewsfeedCard extends StatelessWidget {
   final int comments;
   final int shares;
   final String? imagePath;
+  final bool isNetworkImage;
 
   const NewsfeedCard({
     super.key,
@@ -21,14 +23,22 @@ class NewsfeedCard extends StatelessWidget {
     required this.comments,
     required this.shares,
     this.imagePath,
+    this.isNetworkImage = false,
   });
 
   Widget _stat(IconData icon, int count) {
     return Row(
       children: [
-        Icon(icon, size: 20, color: dkPrimary),
+        Icon(
+          icon,
+          size: 20,
+          color: dkPrimary,
+        ),
         const SizedBox(width: 4),
-        CustomText(text: '$count', size: 13),
+        CustomText(
+          text: '$count',
+          size: 13,
+        ),
       ],
     );
   }
@@ -37,7 +47,10 @@ class NewsfeedCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       color: Colors.white,
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      margin: const EdgeInsets.symmetric(
+        horizontal: 12,
+        vertical: 6,
+      ),
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(
@@ -48,7 +61,7 @@ class NewsfeedCard extends StatelessWidget {
                 CircleAvatar(
                   backgroundColor: dkLightPrimary,
                   child: CustomText(
-                    text: name[0],
+                    text: name.isNotEmpty ? name[0] : '?',
                     weight: FontWeight.bold,
                     color: Colors.white,
                   ),
@@ -71,6 +84,7 @@ class NewsfeedCard extends StatelessWidget {
                     ],
                   ),
                 ),
+                const Icon(Icons.more_horiz),
               ],
             ),
             const SizedBox(height: 10),
@@ -79,21 +93,10 @@ class NewsfeedCard extends StatelessWidget {
               const SizedBox(height: 10),
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
-                child: Image.asset(
-                  imagePath!,
-                  width: double.infinity,
+                child: CustomImage(
+                  imagePath: imagePath,
+                  isNetwork: isNetworkImage,
                   height: 200,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      height: 200,
-                      width: double.infinity,
-                      color: dkLightPrimary.withValues(alpha: 0.3),
-                      child: const Center(
-                        child: Icon(Icons.broken_image, size: 50),
-                      ),
-                    );
-                  },
                 ),
               ),
             ],

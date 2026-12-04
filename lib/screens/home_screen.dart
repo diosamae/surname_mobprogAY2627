@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:orale_labact0b/constant.dart';
 import 'package:orale_labact0b/widgets/notification.dart';
 import 'newsfeed_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -17,11 +18,13 @@ class _HomeScreenState extends State<HomeScreen> {
   final List<Widget> _screens = const [
     NewsfeedScreen(),
     NotificationScreen(),
+    ProfileScreen(),
   ];
 
   final List<String> _titles = [
     appName,
     'Notifications',
+    'Profile',
   ];
 
   @override
@@ -52,6 +55,10 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
           ),
         ],
       ),
